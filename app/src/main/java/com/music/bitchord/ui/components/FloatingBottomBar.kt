@@ -65,6 +65,8 @@ import kotlin.math.roundToInt
 data class BottomTab(
     val label: String,
     val icon: ImageVector,
+    val showIcon: Boolean = true,
+    val showLabel: Boolean = true,
 )
 
 /**
@@ -408,24 +410,28 @@ private fun BottomBarItem(
             }
             .padding(vertical = TAB_VERTICAL_PADDING),
     ) {
-        Icon(
-            imageVector = tab.icon,
-            contentDescription = tab.label,
-            tint = tint,
-            modifier = Modifier
-                .size(TAB_ICON_SIZE)
-                .graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                },
-        )
-        Spacer(Modifier.height(TAB_ICON_LABEL_GAP))
-        Text(
-            text = tab.label,
-            style = tabLabelStyle(),
-            color = tint,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        if (tab.showIcon) {
+            Icon(
+                imageVector = tab.icon,
+                contentDescription = tab.label,
+                tint = tint,
+                modifier = Modifier
+                    .size(TAB_ICON_SIZE)
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                    },
+            )
+        }
+        if (tab.showIcon && tab.showLabel) Spacer(Modifier.height(TAB_ICON_LABEL_GAP))
+        if (tab.showLabel) {
+            Text(
+                text = tab.label,
+                style = tabLabelStyle(),
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
