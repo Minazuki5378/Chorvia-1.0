@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BitChord"
+rootProject.name = "Chorvia"
 include(":shared")
 include(":sharedUi")
 
