@@ -310,6 +310,16 @@ fun SettingsScreen(
     val downloadLikedSongs by AppSettings.downloadLikedSongs.collectAsStateWithLifecycle()
     val stopOnTaskRemoved by AppSettings.stopOnTaskRemoved.collectAsStateWithLifecycle()
     val hideVolumeBar by AppSettings.hideVolumeBar.collectAsStateWithLifecycle()
+    val navHomeButtonVisible by AppSettings.navHomeButtonVisible.collectAsStateWithLifecycle()
+    val navHomeLabelVisible by AppSettings.navHomeLabelVisible.collectAsStateWithLifecycle()
+    val navExploreButtonVisible by AppSettings.navExploreButtonVisible.collectAsStateWithLifecycle()
+    val navExploreLabelVisible by AppSettings.navExploreLabelVisible.collectAsStateWithLifecycle()
+    val navRadioButtonVisible by AppSettings.navRadioButtonVisible.collectAsStateWithLifecycle()
+    val navRadioLabelVisible by AppSettings.navRadioLabelVisible.collectAsStateWithLifecycle()
+    val navLibraryButtonVisible by AppSettings.navLibraryButtonVisible.collectAsStateWithLifecycle()
+    val navLibraryLabelVisible by AppSettings.navLibraryLabelVisible.collectAsStateWithLifecycle()
+    val navSearchButtonVisible by AppSettings.navSearchButtonVisible.collectAsStateWithLifecycle()
+    val navSearchLabelVisible by AppSettings.navSearchLabelVisible.collectAsStateWithLifecycle()
     val hidePlayerHandle by AppSettings.hidePlayerHandle.collectAsStateWithLifecycle()
     val hideStatusBarInPlayer by AppSettings.hideStatusBarInPlayer.collectAsStateWithLifecycle()
     val hideSongStatus by AppSettings.hideSongStatus.collectAsStateWithLifecycle()
@@ -1856,6 +1866,31 @@ fun SettingsScreen(
         // No footer: it only restated the stop-on-close row's own subtitle,
         // which sits four rows above it and says the same thing in fewer words.
         if (shows(SettingsCategory.MISCELLANEOUS)) SearchableSettingsGroup(search, header = stringResource(R.string.miscellaneous)) {
+            val navigationVisibilityOptions = listOf(
+                Triple("ホームのボタン", navHomeButtonVisible, AppSettings::setNavHomeButtonVisible),
+                Triple("ホームのテキスト", navHomeLabelVisible, AppSettings::setNavHomeLabelVisible),
+                Triple("見つけるのボタン", navExploreButtonVisible, AppSettings::setNavExploreButtonVisible),
+                Triple("見つけるのテキスト", navExploreLabelVisible, AppSettings::setNavExploreLabelVisible),
+                Triple("ラジオのボタン", navRadioButtonVisible, AppSettings::setNavRadioButtonVisible),
+                Triple("ラジオのテキスト", navRadioLabelVisible, AppSettings::setNavRadioLabelVisible),
+                Triple("ライブラリのボタン", navLibraryButtonVisible, AppSettings::setNavLibraryButtonVisible),
+                Triple("ライブラリのテキスト", navLibraryLabelVisible, AppSettings::setNavLibraryLabelVisible),
+                Triple("検索のボタン", navSearchButtonVisible, AppSettings::setNavSearchButtonVisible),
+                Triple("検索のテキスト", navSearchLabelVisible, AppSettings::setNavSearchLabelVisible),
+            )
+            navigationVisibilityOptions.forEach { (title, visible, setVisible) ->
+                row(title, "navigation", "bottom bar", "tab") {
+                    SettingsRow(
+                        icon = SfIcons.Appearance,
+                        title = title,
+                        subtitle = "ナビゲーションバーに表示",
+                        trailing = {
+                            IosSwitch(checked = visible, onCheckedChange = setVisible)
+                        },
+                        onClick = { setVisible(!visible) },
+                    )
+                }
+            }
             val playNextOnSwipeTitle = stringResource(R.string.play_next_on_swipe)
             row(playNextOnSwipeTitle, "swipe", "queue") {
                 SettingsRow(
