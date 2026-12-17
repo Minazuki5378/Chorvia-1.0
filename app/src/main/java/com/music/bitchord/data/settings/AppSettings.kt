@@ -544,6 +544,18 @@ object AppSettings {
     /** Stop playback when the app is swiped away from the recent apps screen. */
     val stopOnTaskRemoved = MutableStateFlow(true)
 
+    /** Visibility of each item in the bottom navigation bar. */
+    val navHomeButtonVisible = MutableStateFlow(true)
+    val navHomeLabelVisible = MutableStateFlow(true)
+    val navExploreButtonVisible = MutableStateFlow(true)
+    val navExploreLabelVisible = MutableStateFlow(true)
+    val navRadioButtonVisible = MutableStateFlow(true)
+    val navRadioLabelVisible = MutableStateFlow(true)
+    val navLibraryButtonVisible = MutableStateFlow(true)
+    val navLibraryLabelVisible = MutableStateFlow(true)
+    val navSearchButtonVisible = MutableStateFlow(true)
+    val navSearchLabelVisible = MutableStateFlow(true)
+
     /** Hides the volume slider on the main player, leaving the rest of the layout to reflow. */
     val hideVolumeBar = MutableStateFlow(false)
 
@@ -1284,6 +1296,16 @@ object AppSettings {
             prefs.getInt(KEY_PERFORMANCE_REFRESH_RATE, DEFAULT_PERFORMANCE_REFRESH_RATE),
         )
         stopOnTaskRemoved.value = prefs.getBoolean(KEY_STOP_ON_TASK_REMOVED, true)
+        navHomeButtonVisible.value = prefs.getBoolean(KEY_NAV_HOME_BUTTON_VISIBLE, true)
+        navHomeLabelVisible.value = prefs.getBoolean(KEY_NAV_HOME_LABEL_VISIBLE, true)
+        navExploreButtonVisible.value = prefs.getBoolean(KEY_NAV_EXPLORE_BUTTON_VISIBLE, true)
+        navExploreLabelVisible.value = prefs.getBoolean(KEY_NAV_EXPLORE_LABEL_VISIBLE, true)
+        navRadioButtonVisible.value = prefs.getBoolean(KEY_NAV_RADIO_BUTTON_VISIBLE, true)
+        navRadioLabelVisible.value = prefs.getBoolean(KEY_NAV_RADIO_LABEL_VISIBLE, true)
+        navLibraryButtonVisible.value = prefs.getBoolean(KEY_NAV_LIBRARY_BUTTON_VISIBLE, true)
+        navLibraryLabelVisible.value = prefs.getBoolean(KEY_NAV_LIBRARY_LABEL_VISIBLE, true)
+        navSearchButtonVisible.value = prefs.getBoolean(KEY_NAV_SEARCH_BUTTON_VISIBLE, true)
+        navSearchLabelVisible.value = prefs.getBoolean(KEY_NAV_SEARCH_LABEL_VISIBLE, true)
         hideVolumeBar.value = prefs.getBoolean(KEY_HIDE_VOLUME_BAR, false)
         hidePlayerHandle.value = prefs.getBoolean(KEY_HIDE_PLAYER_HANDLE, false)
         hideStatusBarInPlayer.value = prefs.getBoolean(KEY_HIDE_STATUS_BAR_IN_PLAYER, false)
@@ -1783,6 +1805,22 @@ object AppSettings {
     fun setStopOnTaskRemoved(value: Boolean) {
         stopOnTaskRemoved.value = value
         prefs.edit().putBoolean(KEY_STOP_ON_TASK_REMOVED, value).apply()
+    }
+
+    fun setNavHomeButtonVisible(value: Boolean) = setNavVisibility(KEY_NAV_HOME_BUTTON_VISIBLE, navHomeButtonVisible, value)
+    fun setNavHomeLabelVisible(value: Boolean) = setNavVisibility(KEY_NAV_HOME_LABEL_VISIBLE, navHomeLabelVisible, value)
+    fun setNavExploreButtonVisible(value: Boolean) = setNavVisibility(KEY_NAV_EXPLORE_BUTTON_VISIBLE, navExploreButtonVisible, value)
+    fun setNavExploreLabelVisible(value: Boolean) = setNavVisibility(KEY_NAV_EXPLORE_LABEL_VISIBLE, navExploreLabelVisible, value)
+    fun setNavRadioButtonVisible(value: Boolean) = setNavVisibility(KEY_NAV_RADIO_BUTTON_VISIBLE, navRadioButtonVisible, value)
+    fun setNavRadioLabelVisible(value: Boolean) = setNavVisibility(KEY_NAV_RADIO_LABEL_VISIBLE, navRadioLabelVisible, value)
+    fun setNavLibraryButtonVisible(value: Boolean) = setNavVisibility(KEY_NAV_LIBRARY_BUTTON_VISIBLE, navLibraryButtonVisible, value)
+    fun setNavLibraryLabelVisible(value: Boolean) = setNavVisibility(KEY_NAV_LIBRARY_LABEL_VISIBLE, navLibraryLabelVisible, value)
+    fun setNavSearchButtonVisible(value: Boolean) = setNavVisibility(KEY_NAV_SEARCH_BUTTON_VISIBLE, navSearchButtonVisible, value)
+    fun setNavSearchLabelVisible(value: Boolean) = setNavVisibility(KEY_NAV_SEARCH_LABEL_VISIBLE, navSearchLabelVisible, value)
+
+    private fun setNavVisibility(key: String, state: MutableStateFlow<Boolean>, value: Boolean) {
+        state.value = value
+        prefs.edit().putBoolean(key, value).apply()
     }
 
     fun setHideVolumeBar(value: Boolean) {
@@ -2766,6 +2804,16 @@ object AppSettings {
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
     private const val KEY_STOP_ON_TASK_REMOVED = "stop_on_task_removed"
+    private const val KEY_NAV_HOME_BUTTON_VISIBLE = "nav_home_button_visible"
+    private const val KEY_NAV_HOME_LABEL_VISIBLE = "nav_home_label_visible"
+    private const val KEY_NAV_EXPLORE_BUTTON_VISIBLE = "nav_explore_button_visible"
+    private const val KEY_NAV_EXPLORE_LABEL_VISIBLE = "nav_explore_label_visible"
+    private const val KEY_NAV_RADIO_BUTTON_VISIBLE = "nav_radio_button_visible"
+    private const val KEY_NAV_RADIO_LABEL_VISIBLE = "nav_radio_label_visible"
+    private const val KEY_NAV_LIBRARY_BUTTON_VISIBLE = "nav_library_button_visible"
+    private const val KEY_NAV_LIBRARY_LABEL_VISIBLE = "nav_library_label_visible"
+    private const val KEY_NAV_SEARCH_BUTTON_VISIBLE = "nav_search_button_visible"
+    private const val KEY_NAV_SEARCH_LABEL_VISIBLE = "nav_search_label_visible"
     private const val KEY_HIDE_VOLUME_BAR = "hide_volume_bar"
     private const val KEY_HIDE_PLAYER_HANDLE = "hide_player_handle"
     private const val KEY_HIDE_STATUS_BAR_IN_PLAYER = "hide_status_bar_in_player"
