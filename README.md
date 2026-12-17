@@ -3,11 +3,11 @@
 <br/>
 <br/>
 
-<img src="Logo.png" alt="BitChord app icon" width="200" />
+<img src="Logo.png" alt="Chorvia app icon (based on BitChord)" width="200" />
 
-# BitChord
+# Chorvia
 
-### Aesthetic YouTube Music Client
+### An unofficial BitChord fork — Aesthetic YouTube Music Client
 
 <br/>
 
@@ -28,7 +28,7 @@
 </div>
 
 > [!IMPORTANT]
-> BitChord is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
+> Chorvia is an unofficial community fork of BitChord. It is not affiliated with or endorsed by the original BitChord developers, YouTube, or Google. Use it at your own discretion.
 
 ---
 
