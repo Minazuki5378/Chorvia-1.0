@@ -546,6 +546,8 @@ object AppSettings {
 
     /** Shows or hides the Radio destination in the bottom navigation bar. */
     val navRadioVisible = MutableStateFlow(true)
+    /** Shows or hides all labels in the bottom navigation bar. */
+    val navLabelsVisible = MutableStateFlow(true)
 
     /** Hides the volume slider on the main player, leaving the rest of the layout to reflow. */
     val hideVolumeBar = MutableStateFlow(false)
@@ -1288,6 +1290,7 @@ object AppSettings {
         )
         stopOnTaskRemoved.value = prefs.getBoolean(KEY_STOP_ON_TASK_REMOVED, true)
         navRadioVisible.value = prefs.getBoolean(KEY_NAV_RADIO_VISIBLE, true)
+        navLabelsVisible.value = prefs.getBoolean(KEY_NAV_LABELS_VISIBLE, true)
         hideVolumeBar.value = prefs.getBoolean(KEY_HIDE_VOLUME_BAR, false)
         hidePlayerHandle.value = prefs.getBoolean(KEY_HIDE_PLAYER_HANDLE, false)
         hideStatusBarInPlayer.value = prefs.getBoolean(KEY_HIDE_STATUS_BAR_IN_PLAYER, false)
@@ -1790,6 +1793,8 @@ object AppSettings {
     }
 
     fun setNavRadioVisible(value: Boolean) = setNavVisibility(KEY_NAV_RADIO_VISIBLE, navRadioVisible, value)
+
+    fun setNavLabelsVisible(value: Boolean) = setNavVisibility(KEY_NAV_LABELS_VISIBLE, navLabelsVisible, value)
 
     private fun setNavVisibility(key: String, state: MutableStateFlow<Boolean>, value: Boolean) {
         state.value = value
@@ -2778,6 +2783,7 @@ object AppSettings {
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
     private const val KEY_STOP_ON_TASK_REMOVED = "stop_on_task_removed"
     private const val KEY_NAV_RADIO_VISIBLE = "nav_radio_visible"
+    private const val KEY_NAV_LABELS_VISIBLE = "nav_labels_visible"
     private const val KEY_HIDE_VOLUME_BAR = "hide_volume_bar"
     private const val KEY_HIDE_PLAYER_HANDLE = "hide_player_handle"
     private const val KEY_HIDE_STATUS_BAR_IN_PLAYER = "hide_status_bar_in_player"
