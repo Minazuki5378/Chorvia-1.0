@@ -253,25 +253,28 @@ fun GlassNavBar(
                 currentOnTabSelected(index)
             }
             val icon = @Composable {
-                Icon(
-                    imageVector = tab.icon,
-                    contentDescription = tab.label,
-                    tint = tint,
-                    modifier = Modifier.size(TAB_ICON_SIZE),
-                )
+                if (tab.showIcon) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = tab.label,
+                        tint = tint,
+                        modifier = Modifier.size(TAB_ICON_SIZE),
+                    )
+                }
             }
             val title = @Composable {
-                Text(
-                    text = tab.label,
-                    style = tabLabelStyle(),
-                    color = tint,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    // The library's Tab stacks the glyph and the label
-                    // with nothing between them; the plain bar spaces
-                    // them, and this is where that gap goes.
-                    modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP),
-                )
+                if (tab.showLabel) {
+                    Text(
+                        text = tab.label,
+                        style = tabLabelStyle(),
+                        color = tint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(
+                            top = if (tab.showIcon) TAB_ICON_LABEL_GAP else 0.dp,
+                        ),
+                    )
+                }
             }
             if (index == standaloneIndex) {
                 // Titled for the expanded bar, where it is the pill's last tab.
