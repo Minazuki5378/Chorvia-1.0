@@ -1439,14 +1439,39 @@ private fun BitChordApp(
     val queueLabel = stringResource(R.string.queue)
     val sharedLinkLabel = stringResource(R.string.shared_link)
     val openedFileLabel = stringResource(R.string.opened_file)
-    val tabs = remember(homeLabel, exploreLabel, radioLabel, libraryLabel, searchLabel) {
+    val navHomeButtonVisible by AppSettings.navHomeButtonVisible.collectAsStateWithLifecycle()
+    val navHomeLabelVisible by AppSettings.navHomeLabelVisible.collectAsStateWithLifecycle()
+    val navExploreButtonVisible by AppSettings.navExploreButtonVisible.collectAsStateWithLifecycle()
+    val navExploreLabelVisible by AppSettings.navExploreLabelVisible.collectAsStateWithLifecycle()
+    val navRadioButtonVisible by AppSettings.navRadioButtonVisible.collectAsStateWithLifecycle()
+    val navRadioLabelVisible by AppSettings.navRadioLabelVisible.collectAsStateWithLifecycle()
+    val navLibraryButtonVisible by AppSettings.navLibraryButtonVisible.collectAsStateWithLifecycle()
+    val navLibraryLabelVisible by AppSettings.navLibraryLabelVisible.collectAsStateWithLifecycle()
+    val navSearchButtonVisible by AppSettings.navSearchButtonVisible.collectAsStateWithLifecycle()
+    val navSearchLabelVisible by AppSettings.navSearchLabelVisible.collectAsStateWithLifecycle()
+    val tabs = remember(
+        homeLabel, exploreLabel, radioLabel, libraryLabel, searchLabel,
+        navHomeButtonVisible, navHomeLabelVisible, navExploreButtonVisible, navExploreLabelVisible,
+        navRadioButtonVisible, navRadioLabelVisible, navLibraryButtonVisible, navLibraryLabelVisible,
+        navSearchButtonVisible, navSearchLabelVisible,
+    ) {
         listOf(
-            BottomTab(homeLabel, BitChordIcons.Home),
-            BottomTab(exploreLabel, BitChordIcons.TabExplore),
-            BottomTab(radioLabel, BitChordIcons.TabRadio),
-            BottomTab(libraryLabel, BitChordIcons.TabLibrary),
-            BottomTab(searchLabel, BitChordIcons.TabSearch),
+            BottomTab(homeLabel, BitChordIcons.Home, navHomeButtonVisible, navHomeLabelVisible),
+            BottomTab(exploreLabel, BitChordIcons.TabExplore, navExploreButtonVisible, navExploreLabelVisible),
+            BottomTab(radioLabel, BitChordIcons.TabRadio, navRadioButtonVisible, navRadioLabelVisible),
+            BottomTab(libraryLabel, BitChordIcons.TabLibrary, navLibraryButtonVisible, navLibraryLabelVisible),
+            BottomTab(searchLabel, BitChordIcons.TabSearch, navSearchButtonVisible, navSearchLabelVisible, standalone = true),
         )
+    }
+    val visibleTabIndices = remember(tabs) {
+        tabs.mapIndexedNotNull { index, tab -> index.takeIf { tab.showIcon || tab.showLabel } }
+    }
+    val visibleTabs = remember(tabs, visibleTabIndices) { visibleTabIndices.map { tabs[it] } }
+    val visibleSelectedIndex = visibleTabIndices.indexOf(selectedTab).coerceAtLeast(0)
+    LaunchedEffect(visibleTabIndices) {
+        if (visibleTabIndices.isNotEmpty() && selectedTab !in visibleTabIndices) {
+            selectedTab = visibleTabIndices.first()
+        }
     }
 
     val scope = rememberCoroutineScope()
@@ -4485,9 +4510,9 @@ private fun BitChordApp(
                         // controls dock into the tab bar rather than riding above it,
                         // and the pair folds together on scroll. See [GlassNavBar].
                         GlassNavBar(
-                            tabs = tabs,
-                            selectedIndex = selectedTab,
-                            onTabSelected = onTabSelected,
+                            tabs = visibleTabs,
+                            selectedIndex = visibleSelectedIndex,
+                            onTabSelected = { visibleIndex -> visibleTabIndices.getOrNull(visibleIndex)?.let(onTabSelected) },
                             scrollConnection = navBarScroll,
                             song = player.song,
                             isPlaying = player.isPlaying,
@@ -4553,10 +4578,10 @@ private fun BitChordApp(
                             Spacer(Modifier.height(8.dp))
                         }
                         FloatingBottomBar(
-                            tabs = tabs,
-                            selectedIndex = selectedTab,
+                            tabs = visibleTabs,
+                            selectedIndex = visibleSelectedIndex,
                             hazeState = hazeState,
-                            onTabSelected = onTabSelected,
+                            onTabSelected = { visibleIndex -> visibleTabIndices.getOrNull(visibleIndex)?.let(onTabSelected) },
                             onActiveTabTap = onActiveTabTap,
                         )
                     }
