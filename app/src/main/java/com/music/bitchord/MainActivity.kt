@@ -1439,28 +1439,15 @@ private fun BitChordApp(
     val queueLabel = stringResource(R.string.queue)
     val sharedLinkLabel = stringResource(R.string.shared_link)
     val openedFileLabel = stringResource(R.string.opened_file)
-    val navHomeButtonVisible by AppSettings.navHomeButtonVisible.collectAsStateWithLifecycle()
-    val navHomeLabelVisible by AppSettings.navHomeLabelVisible.collectAsStateWithLifecycle()
-    val navExploreButtonVisible by AppSettings.navExploreButtonVisible.collectAsStateWithLifecycle()
-    val navExploreLabelVisible by AppSettings.navExploreLabelVisible.collectAsStateWithLifecycle()
-    val navRadioButtonVisible by AppSettings.navRadioButtonVisible.collectAsStateWithLifecycle()
-    val navRadioLabelVisible by AppSettings.navRadioLabelVisible.collectAsStateWithLifecycle()
-    val navLibraryButtonVisible by AppSettings.navLibraryButtonVisible.collectAsStateWithLifecycle()
-    val navLibraryLabelVisible by AppSettings.navLibraryLabelVisible.collectAsStateWithLifecycle()
-    val navSearchButtonVisible by AppSettings.navSearchButtonVisible.collectAsStateWithLifecycle()
-    val navSearchLabelVisible by AppSettings.navSearchLabelVisible.collectAsStateWithLifecycle()
-    val tabs = remember(
-        homeLabel, exploreLabel, radioLabel, libraryLabel, searchLabel,
-        navHomeButtonVisible, navHomeLabelVisible, navExploreButtonVisible, navExploreLabelVisible,
-        navRadioButtonVisible, navRadioLabelVisible, navLibraryButtonVisible, navLibraryLabelVisible,
-        navSearchButtonVisible, navSearchLabelVisible,
-    ) {
+    val navRadioVisible by AppSettings.navRadioVisible.collectAsStateWithLifecycle()
+    val navLabelsVisible by AppSettings.navLabelsVisible.collectAsStateWithLifecycle()
+    val tabs = remember(homeLabel, exploreLabel, radioLabel, libraryLabel, searchLabel, navRadioVisible, navLabelsVisible) {
         listOf(
-            BottomTab(homeLabel, BitChordIcons.Home, navHomeButtonVisible, navHomeLabelVisible),
-            BottomTab(exploreLabel, BitChordIcons.TabExplore, navExploreButtonVisible, navExploreLabelVisible),
-            BottomTab(radioLabel, BitChordIcons.TabRadio, navRadioButtonVisible, navRadioLabelVisible),
-            BottomTab(libraryLabel, BitChordIcons.TabLibrary, navLibraryButtonVisible, navLibraryLabelVisible),
-            BottomTab(searchLabel, BitChordIcons.TabSearch, navSearchButtonVisible, navSearchLabelVisible, standalone = true),
+            BottomTab(homeLabel, BitChordIcons.Home, showLabel = navLabelsVisible),
+            BottomTab(exploreLabel, BitChordIcons.TabExplore, showLabel = navLabelsVisible),
+            BottomTab(radioLabel, BitChordIcons.TabRadio, showIcon = navRadioVisible, showLabel = navRadioVisible && navLabelsVisible),
+            BottomTab(libraryLabel, BitChordIcons.TabLibrary, showLabel = navLabelsVisible),
+            BottomTab(searchLabel, BitChordIcons.TabSearch, showLabel = navLabelsVisible, standalone = true),
         )
     }
     val visibleTabIndices = remember(tabs) {
