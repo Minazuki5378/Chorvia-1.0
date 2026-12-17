@@ -32,10 +32,20 @@ jobs:
       - name: Build Chorvia debug APK
         run: ./gradlew --no-daemon :app:assembleProdDebug
 
+      - name: Prepare universal APK with Chorvia filename
+        run: |
+          APK="$(find app/build/outputs/apk/prod/debug -maxdepth 1 -type f -name '*universal*.apk' -print -quit)"
+          if [ -z "$APK" ]; then
+            echo "Universal APK not found"
+            find app/build/outputs/apk/prod/debug -maxdepth 1 -type f -name '*.apk' -print
+            exit 1
+          fi
+          cp "$APK" app/build/outputs/apk/prod/debug/Chorvia-1.11.1.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Chorvia-debug
-          path: app/build/outputs/apk/prod/debug/*.apk
+          name: Chorvia-1.11.1-debug
+          path: app/build/outputs/apk/prod/debug/Chorvia-1.11.1.apk
           if-no-files-found: error
           retention-days: 14
