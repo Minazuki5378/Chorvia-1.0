@@ -1445,7 +1445,7 @@ private fun BitChordApp(
         listOf(
             BottomTab(homeLabel, BitChordIcons.Home, showLabel = navLabelsVisible),
             BottomTab(exploreLabel, BitChordIcons.TabExplore, showLabel = navLabelsVisible),
-            BottomTab(radioLabel, BitChordIcons.TabRadio, showIcon = navRadioVisible, showLabel = navRadioVisible && navLabelsVisible),
+            BottomTab(radioLabel, BitChordIcons.TabRadio, showIcon = navRadioVisible, showLabel = navRadioVisible),
             BottomTab(libraryLabel, BitChordIcons.TabLibrary, showLabel = navLabelsVisible),
             BottomTab(searchLabel, BitChordIcons.TabSearch, showLabel = navLabelsVisible, standalone = true),
         )
