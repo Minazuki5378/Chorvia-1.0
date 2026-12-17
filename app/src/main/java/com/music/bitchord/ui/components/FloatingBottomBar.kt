@@ -67,6 +67,7 @@ data class BottomTab(
     val icon: ImageVector,
     val showIcon: Boolean = true,
     val showLabel: Boolean = true,
+    val standalone: Boolean = false,
 )
 
 /**
